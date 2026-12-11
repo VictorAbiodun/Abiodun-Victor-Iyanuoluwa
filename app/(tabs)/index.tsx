@@ -85,7 +85,7 @@ export default function HomeScreen() {
 
           {/* A short paragraph about me */}
           <Text style={styles.bio}>
-            Hey there! I'm Abiodun Victor, a dedicated cybersecurity student with a
+            Hey there! I&apos;m Abiodun Victor, a dedicated cybersecurity student with a
             passion for digital security, ethical hacking, and protecting systems
             from threats. Currently learning network security, cryptography, and
             cyber defence.

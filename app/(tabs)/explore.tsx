@@ -1,112 +1,186 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from 'react';
+import {
+  Linking,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Collapsible } from '@/components/ui/collapsible';
-import { ExternalLink } from '@/components/external-link';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Fonts } from '@/constants/theme';
+const ACCENT = '#00c8ff';
+const BG = '#0d0f14';
+const CARD = '#13161f';
+const BORDER = '#1e2230';
+const MUTED = '#7a7f96';
+const TEXT = '#e8eaf0';
 
-export default function TabTwoScreen() {
+const focusAreas = [
+  {
+    icon: '🛡️',
+    title: 'Network Security',
+    description:
+      'Packet analysis, firewalls, intrusion detection, and securing enterprise networks.',
+  },
+  {
+    icon: '🔑',
+    title: 'Cryptography',
+    description:
+      'Symmetric and asymmetric encryption, hashing, PKI, and secure communication protocols.',
+  },
+  {
+    icon: '💻',
+    title: 'Ethical Hacking',
+    description:
+      'Vulnerability assessment, penetration testing methodologies, and responsible disclosure.',
+  },
+  {
+    icon: '🕵️',
+    title: 'Cyber Defence',
+    description:
+      'Threat monitoring, incident response, log analysis, and hardening endpoints.',
+  },
+];
+
+const resources = [
+  { label: 'OWASP Top 10', url: 'https://owasp.org/www-project-top-ten/' },
+  { label: 'Expo Documentation', url: 'https://docs.expo.dev/' },
+  { label: 'React Native Docs', url: 'https://reactnative.dev/docs/getting-started' },
+];
+
+export default function ExploreScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
-      headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
-          style={styles.headerImage}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText
-          type="title"
-          style={{
-            fontFamily: Fonts.rounded,
-          }}>
-          Explore
-        </ThemedText>
-      </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
-        <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image
-          source={require('@/assets/images/react-logo.png')}
-          style={{ width: 100, height: 100, alignSelf: 'center' }}
-        />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful{' '}
-          <ThemedText type="defaultSemiBold" style={{ fontFamily: Fonts.mono }}>
-            react-native-reanimated
-          </ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
-      </Collapsible>
-    </ParallaxScrollView>
+    <SafeAreaView style={styles.safe}>
+      <StatusBar barStyle="light-content" backgroundColor={BG} />
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.header}>
+          <Text style={styles.title}>Explore</Text>
+          <Text style={styles.subtitle}>
+            Core cybersecurity domains and learning resources.
+          </Text>
+        </View>
+
+        <View style={styles.section}>
+          {focusAreas.map((area) => (
+            <View key={area.title} style={styles.card}>
+              <Text style={styles.cardIcon}>{area.icon}</Text>
+              <View style={styles.cardBody}>
+                <Text style={styles.cardTitle}>{area.title}</Text>
+                <Text style={styles.cardDescription}>{area.description}</Text>
+              </View>
+            </View>
+          ))}
+        </View>
+
+        <View style={styles.linksCard}>
+          <Text style={styles.sectionLabel}>Resources</Text>
+          {resources.map((item) => (
+            <TouchableOpacity
+              key={item.label}
+              style={styles.linkRow}
+              onPress={() => Linking.openURL(item.url)}
+              activeOpacity={0.7}
+            >
+              <Text style={styles.linkText}>{item.label}</Text>
+              <Text style={styles.linkArrow}>→</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
-    position: 'absolute',
+  safe: {
+    flex: 1,
+    backgroundColor: BG,
   },
-  titleContainer: {
+  scroll: {
+    paddingHorizontal: 20,
+    paddingTop: 28,
+    paddingBottom: 40,
+    gap: 20,
+  },
+  header: {
+    gap: 6,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: '900',
+    color: ACCENT,
+  },
+  subtitle: {
+    fontSize: 14,
+    color: MUTED,
+    lineHeight: 20,
+  },
+  section: {
+    gap: 12,
+  },
+  card: {
     flexDirection: 'row',
-    gap: 8,
+    alignItems: 'flex-start',
+    gap: 14,
+    backgroundColor: CARD,
+    borderWidth: 1,
+    borderColor: BORDER,
+    borderRadius: 16,
+    padding: 16,
+  },
+  cardIcon: {
+    fontSize: 24,
+    marginTop: 2,
+  },
+  cardBody: {
+    flex: 1,
+    gap: 4,
+  },
+  cardTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: TEXT,
+  },
+  cardDescription: {
+    fontSize: 13,
+    color: MUTED,
+    lineHeight: 20,
+  },
+  linksCard: {
+    backgroundColor: CARD,
+    borderWidth: 1,
+    borderColor: BORDER,
+    borderRadius: 16,
+    padding: 16,
+    gap: 10,
+  },
+  sectionLabel: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: MUTED,
+    textTransform: 'uppercase',
+    letterSpacing: 0.8,
+  },
+  linkRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 10,
+    borderTopWidth: 1,
+    borderTopColor: BORDER,
+  },
+  linkText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: ACCENT,
+  },
+  linkArrow: {
+    fontSize: 16,
+    color: ACCENT,
   },
 });
